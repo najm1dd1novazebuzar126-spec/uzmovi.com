@@ -1,0 +1,955 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="w-[1420px] bg-[#080D14]   ml-[50px]  h-[100%]">
+
+
+<style>
+
+@media (max-width: 1024px) {
+
+  .w-\[1420px\],
+  .w-\[1415px\],
+  .w-\[1240px\] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ml-\[50px\],
+  .ml-\[25px\] {
+    margin-left: 0 !important;
+  }
+
+  swiper-container {
+    width: 100% !important;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden !important;
+  }
+
+  .w-\[1420px\],
+  .w-\[1415px\],
+  .w-\[1240px\],
+  .w-\[778px\],
+  .w-\[617px\] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ml-\[50px\],
+  .ml-\[25px\],
+  .ml-\[20px\] {
+    margin-left: 0 !important;
+  }
+
+  .gap-\[950px\] {
+    gap: 10px !important;
+    justify-content: space-between;
+  }
+
+  /* Swiper */
+  swiper-container {
+    width: 100% !important;
+    height: 130px !important;
+    overflow: hidden;
+  }
+
+  swiper-slide {
+    width: 67px !important;
+    flex-shrink: 0;
+  }
+
+  /* Qidiruv */
+  .w-\[778px\] {
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .w-\[617px\] {
+    margin-left: 0 !important;
+  }
+
+  /* Banner */
+  #bannerCarousel {
+    width: 100%;
+  }
+
+  .banner-slide {
+    width: 100% !important;
+    min-width: 100%;
+  }
+
+  .banner-slide a {
+    margin-left: 0 !important;
+  }
+
+  /* TOP 10 */
+  .w-\[1420px\].h-\[453px\] {
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .w-\[344px\] {
+    width: 100% !important;
+    min-width: 0;
+    position: relative;
+  }
+
+  .w-\[222px\] {
+    width: 85% !important;
+    height: 260px !important;
+    margin-left: 35px !important;
+  }
+
+  /* Kino kartalari */
+  .w-\[1240px\].h-\[568px\] {
+    height: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px !important;
+    margin-left: 0 !important;
+  }
+
+  .w-\[359px\] {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+  }
+
+  .w-\[358px\] {
+    width: 100% !important;
+    height: 250px !important;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .w-\[1420px\],
+  .w-\[1415px\],
+  .w-\[1240px\] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .w-\[1420px\].h-\[453px\] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .w-\[1240px\].h-\[568px\] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .w-\[358px\] {
+    height: 210px !important;
+  }
+
+  .w-\[359px\] {
+    font-size: 12px;
+  }
+
+  #bannerCarousel {
+    border-radius: 15px;
+  }
+
+  .banner-slide h2 {
+    font-size: 20px;
+  }
+  
+
+}
+</style>
+
+
+
+
+<div class="px-4 lg:px-[60px]">
+    <div class="relative">
+
+        
+        <div id="bannerCarousel" class="overflow-hidden rounded-[22px] md:rounded-[28px]">
+            <div id="bannerTrack" class="flex transition-transform duration-500 ease-in-out">
+
+                {% for main_banner in main_banner %}
+                <div class="banner-slide w-full shrink-0 relative aspect-[4/5] md:aspect-[2/1] rounded-[22px] md:rounded-[28px] overflow-hidden border border-[#151d29] bg-[#0b1017]">
+
+                    <img
+                        class="absolute inset-0 w-full h-full object-cover"
+                        src="{{ main_banner.img.url }}"
+                        alt="{{ main_banner.banner_nom }}"
+                        draggable="false"
+                    >
+
+                    <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#070b11] via-[#070b11]/70 md:via-[#070b11]/55 to-transparent"></div>
+
+                    <div class="relative z-10 h-full flex flex-col justify-end md:justify-center p-5 md:p-14 md:max-w-[640px]">
+
+                        <p class="text-[#84bf43] text-[11px] md:text-[13px] font-extrabold tracking-[.2em] uppercase mb-3">
+                            Yangi premyera
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <h2 class="text-[24px] text-white">
+                                {{ main_banner.banner_nom }}
+                            </h2>
+
+                            <div class="px-3 w-[360px] h-[30px] flex items-center text-white text-[40px] font-bold">
+                                Sening ismin
+                            </div>
+
+
+                            <div class="px-3 h-[30px] mt-[30px] flex items-center rounded-lg border border-[#2a3442] ml-[20px] bg-[#0b1017]/70 text-[#f5c84b] text-[13px] font-bold">
+                                Anime
+                            </div>
+                        </div>
+
+                        <p class="text-[#e5e9ef] text-[14px] md:text-[18px] leading-relaxed line-clamp-3 mb-5">
+                            {{ main_banner.banner_tavsifi }}
+                        </p>
+
+                        <a href="#" class="self-start inline-flex items-center w-[250px] ml-[140px]  h-[48px] md:h-[54px] px-7 rounded-full bg-[#84bf43] hover:bg-[#93cf52] text-[#0b1209] font-bold text-[15px] transition">
+                            <i class="fa-solid fa-play mr-[20px] text-[12px]"></i>
+                            Tomosha qilish
+                        </a>
+                    </div>
+
+                    <a href="#" class="hidden md:flex absolute right-[12%] top-1/2 -translate-y-1/2 w-[88px] h-[88px] rounded-full bg-white/80 hover:bg-white items-center justify-center text-[#111] text-[26px] transition" aria-label="Play">
+                        <i class="fa-solid fa-play"></i>
+                    </a>
+
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+       
+        <button id="prevBanner"
+            class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-[#84bf43] text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        
+        <button id="nextBanner"
+            class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-[#84bf43] text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        
+        <div id="bannerDots" class="flex justify-center gap-2 mt-5"></div>
+
+    </div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    
+
+    const track = document.getElementById("bannerTrack");
+    const slides = document.querySelectorAll(".banner-slide");
+    const prev = document.getElementById("prevBanner");
+    const next = document.getElementById("nextBanner");
+    const dotsContainer = document.getElementById("bannerDots");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    let startX = 0;
+    let endX = 0;
+
+    const totalSlides = slides.length;
+
+    
+    slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+
+        dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-500";
+
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateCarousel();
+        });
+
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll("button");
+
+    
+    function updateCarousel() {
+
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, index) => {
+            if (index === currentIndex) {
+                dot.className = "w-7 h-2.5 rounded-full transition-all duration-300 bg-[#84bf43]";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-500";
+            }
+        });
+    }
+
+    
+    next.addEventListener("click", function () {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    });
+
+    
+    prev.addEventListener("click", function () {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    });
+
+    
+    track.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener("touchend", function (e) {
+        endX = e.changedTouches[0].clientX;
+
+        if (startX - endX > 50) {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        if (endX - startX > 50) {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+    }, { passive: true });
+
+    
+    let mouseDown = false;
+
+    track.addEventListener("mousedown", function(e) {
+        mouseDown = true;
+        startX = e.clientX;
+    });
+
+    track.addEventListener("mouseup", function(e) {
+        if (!mouseDown) return;
+
+        endX = e.clientX;
+        mouseDown = false;
+
+        if (startX - endX > 50) {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        } else if (endX - startX > 50) {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+    });
+
+    track.addEventListener("mouseleave", function() {
+        mouseDown = false;
+    });
+
+    updateCarousel();
+
+});
+</script>
+
+
+
+
+
+<div class="w-[1420px] h-[87px] justify-between flex items-center">
+  <div class="w-[339px] h-[87px]">
+    <h1 class="text-[9px] tracking-[1px] font-bold text-[#8bc34a]">REAL VAQT REYTINGI</h1>
+    <h1 class="text-[44px] font-bold">TOP10</h1>
+    <p class="text-[10px] text-[#7f8b9b]">Bugun, so‘nggi 7 kun va 30 kunda eng ko‘p tomosha qilinganlar.</p>
+  </div>
+
+  <div class="w-[226px] h-[87px]">
+    <div class="w-[176px] h-[33px] border-[1px] ml-[50px] border-white/50 rounded-[10px] justify-center gap-[3px] flex items-center ">
+      <div class="w-[54px] h-[28px] bg-[#8bc34a] rounded-[7px] flex items-center ml-[2px] justify-center">
+        <h1 class="text-[11px] font-bold text-black ">Kunlik</h1>
+      </div>
+      <div class="w-[63px] h-[28px] flex items-center justify-center">
+        <h1 class="text-[11px] font-bold text-[#7f8b9b]">Haftalik</h1>
+        
+      </div>
+      <div class="w-[48px] h-[28px] flex items-center justify-center">
+        <h1 class="text-[11px] font-bold text-[#7f8b9b]">Oylik</h1>
+    
+      </div>
+    </div>
+    <div class="w-[226px] h-[27px] flex items-center justify-center mt-[10px] gap-[5px]">
+      <div class="w-[58px] h-[26px] bg-[#8bc34a] rounded-[7px] flex items-center justify-center items-center">
+        <h1 class="text-[11px] text-black font-bold">Aralash</h1>
+      </div>
+      <div class="w-[42px] h-[26px] flex items-center justify-center">
+        <h1 class="text-[11px] text-[#7f8b9b] font-bold">Kino</h1>
+      </div>
+          <div class="w-[48px] h-[26px] flex items-center justify-center">
+        <h1 class="text-[11px] text-[#7f8b9b] font-bold">Serial</h1>
+      </div>
+
+          <div class="w-[65px] h-[26px] flex items-center justify-center">
+        <h1 class="text-[11px] text-[#7f8b9b] font-bold">Multfilm</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div>
+    <h1>kinolar</h1>
+        {% for movies in movies %}
+    <a href="{% url 'detail_view' movies.id %}">
+    <img class="w-[222px] h-[334px] rounded-[20px] absolute mt-[30px] ml-[120px] border-[1px] border-green-500 object-cover h-[334px] hover:-translate-y-2 transition duration-300" src="{{movies.kino_rasmi.url}}" alt="">
+
+    <img class="w-[222px] h-[334px] rounded-[20px] absolute mt-[30px] ml-[470px] border-[1px] border-green-500 object-cover h-[334px] hover:-translate-y-2 transition duration-300" src="{{movies.kino_rasmi.url}}" alt="">
+
+    </a>
+  
+    {% endfor %}
+
+</div>
+<div class="w-[1420px] mt-[30px] h-[453px] flex ">
+  <div class="w-[344px]  flex h-[383px] ">
+    <svg class="w-[60px] ml-[100px] h-[60px] mt-[-20px] rotate-[310deg] top-crown absolute z-20" viewBox="0 0 75 65" fill="none" stroke="#c9a227"
+                            stroke-width="3" stroke-linejoin="round">
+                            <path d="M6 55 L2 14 L22 32 L37 4 L53 32 L72 14 L68 55 Z" />
+                            <rect x="31" y="36" width="12" height="12" transform="rotate(45 37 42)" />
+                        </svg>
+    <span class=" ml-[25px] mt-[55px]  text-[240px] font-bold text-transparent [-webkit-text-stroke:1px_white] text-white hover:-translate-y-2 transition duration-300 text-gree-500">
+        1
+    </span>
+   
+
+<p class="text-[13px] text-white font-bold mt-[350px] ml-[-40px]">Oddisseya/Odiseya 2026 premyera <br> uzbek o'zbek tilida onlayn...</p>
+ 
+</div>
+   <svg class="w-[60px] ml-[100px] h-[60px] mt-[-20px] rotate-[310deg] top-crown absolute z-20" viewBox="0 0 75 65" fill="none" stroke="#c9a227"
+                            stroke-width="3" stroke-linejoin="round">
+                            <path d="M6 55 L2 14 L22 32 L37 4 L53 32 L72 14 L68 55 Z" />
+                            <rect x="31" y="36" width="12" height="12" transform="rotate(45 37 42)" />
+                        </svg>
+    <span class=" ml-[40px] mt-[55px]  text-[240px] font-bold text-transparent [-webkit-text-stroke:1px_white] text-white hover:-translate-y-2 transition duration-300 text-gree-500">
+        2
+    </span>
+
+
+
+
+</div>
+
+
+<div class="w-[1240px] h-[568px] flex ml-[25px] gap-[40px]">
+    <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="http://images.uzmovi.net/2026-11-16/64af198141be6dfa2d3a87815af7be6d.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[30px] text-center">
+        <p class="text-[13px] text-white font-bold">Yirtqich yuragi 2026 premyera kino uzbek o'zbek tilida...</p>
+
+   </div>
+    </div>
+
+       <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-16/88fb1db224467d9a40f0ec9baed5053a.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[30px] text-center">
+        <p class="text-[13px] text-white font-bold">Xayrixon 2025 premyera kino uzbek o'zbek tilida onlayn...</p>
+
+   </div>
+    </div>
+
+
+         <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-15/28a062283e4fc3e417e13bc6acc59416.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[0px] text-center">
+        <p class="text-[13px] text-white font-bold">So'ngi uy Oxirgi uy 2026 premyera ujas <br> kino uzbek tilida ...</p>
+
+   </div>
+    </div>
+
+
+         <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-15/dd87f77ed984cf077036501fc1df86db.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[20px] text-center">
+        <p class="text-[13px] text-white font-bold">Ayda! 2026 premyera yangi serial uzbek <br> o'zbek tilida ...</p>
+
+   </div>
+    </div>
+</div>
+
+<div class="w-[1415px] h-[43px] mt-[30px] flex">
+    <div class="h-[43px] border-[2px] ml-[20px] border-green-500"></div>
+    <h1 class="text-[28px] text-white font-bold ml-[10px]">Hind kinolar</h1>
+</div>
+<div class="w-[100px] ml-[40px] border-[1px] border-green-500"></div>
+
+<div class="w-[1380px] h-[568px] flex ml-[25px] mt-[30px] gap-[40px]">
+    <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-16/868aff6b191b77f46855dc5dc228955c.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[0px] text-center">
+        <p class="text-[13px] text-white font-bold">Ayol tuzog'i: Shirin qasos / Xayrixon2025 premyera...</p>
+
+   </div>
+    </div>
+
+       <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-14/5b29ca452d29bab36b4ad5d62a55318a.jpg" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[0px] text-center">
+        <p class="text-[13px] text-white font-bold">Ayol makri-ayol dardi /Maymun 2025 <br> premyera hind...</p>
+
+   </div>
+    </div>
+
+
+         <div class="w-[340px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-14/e0777e97fffe4d7269991693089b9555.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[0px] text-center">
+        <p class="text-[13px] text-white font-bold">Panjobdagi buyuk talonchilik /O'g'ri ayol <br> 2026 hind...</p>
+
+   </div>
+    </div>
+
+
+         <div class="w-[359px] h-[550px] rounded-[20px] border-[1px] border-white/50 hover:-translate-y-2 transition duration-300 hover:shadow-[-1px_0px_19px_-2px_rgba(37,226,120,0.75)] transition duration-300">
+        <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[358px] h-[475px] object-cover" src="https://images.uzmovi.net/2026-11-14/7be7a21484d481c18cc6a1a36d0fa2f5.png" alt="">
+   <div class="w-[291px] h-[36px] mt-[20px] ml-[0px] text-center">
+        <p class="text-[13px] text-white font-bold">O'lim yoki hayot hind kino uzsbek o'zbek <br> tilida onlayn..</p>
+
+   </div>
+    </div>
+</div>
+
+<div class="w-[1390px] h-[489px] ml-[30px]  gap-[10px] flex">
+    <div class="w-[562px] h-[489px]">
+        <div class="w-[577px] ml-[0px] h-[43px] flex">
+            <div class="h-[43px] border-[2px] border-green-500"></div>
+            <h1 class="text-[28px] ml-[10px] text-white font-bold">Multfilmlar</h1>
+        </div>
+        <div class="w-[100px] border-[1px] border-green-500 ml-[0px]"></div>
+
+<div class="w-[562px] h-[394px] mt-[20px] ml-[0px] rounded-[20px] border-[1px] border-white/50 overflow-hidden hover:-translate-y-2 transition duration-300">
+
+    <div id="movieTrack" class="flex transition-transform duration-500 ease-in-out">
+
+   <div class="movie-slide w-[562px] h-[394px] shrink-0">
+    <a href="{% url 'violet'  %}">
+{% for rasm in rasm %}
+<img class="w-[562px] h-[316px] object-cover" src="{{ rasm.violet_rasm1.url }}" alt="">
+
+{% endfor %}     
+</a>
+
+       
+
+            <div class="w-[536px] h-[36px] flex items-center ml-[20px] mt-[10px] justify-center">
+                <p class="text-[13px] text-white font-bold">
+                    GOAT:Katta orzular sari 2026 multfilm Uzbek O'zbek tilida Onlayn ko'rish
+                </p>
+            </div>
+            <div class="w-[80px] h-[80px]  mt-[-228px] ml-[240px] flex items-center justify-center absolute rounded-[50%] bg-gray-900/70">
+                <div class="w-[60px] h-[60px] rounded-[50%] bg-black/80 flex items-center justify-center ">
+                    <i class="fa-solid fa-play text-[30px] text-red-700"></i>
+                </div>
+            </div>
+        </div>
+
+  <div class="movie-slide w-[562px] h-[394px] shrink-0">
+
+
+       
+
+            <div class="w-[536px] h-[36px] flex items-center ml-[20px] mt-[10px] justify-center">
+                <p class="text-[13px] text-white font-bold">
+                    GOAT:Katta orzular sari 2026 multfilm Uzbek O'zbek tilida Onlayn ko'rish
+                </p>
+            </div>
+            <div class="w-[80px] h-[80px]  mt-[-228px] ml-[240px] flex items-center justify-center absolute rounded-[50%] bg-gray-900/70">
+                <div class="w-[60px] h-[60px] rounded-[50%] bg-black/80 flex items-center justify-center ">
+                    <i class="fa-solid fa-play text-[30px] text-red-700"></i>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+</div>
+
+<div class="w-[562px] flex justify-center gap-[500px] absolute mt-[-250px]">
+    <button id="moviePrev" class="text-white bg-black/80 border-[1px] border-gray-500 w-[50px] h-[60px] px-4 py-2 hover:bg-red-700">
+        <i class="fa-solid fa-chevron-left hover:text-black"></i>
+    </button>
+
+    <button id="movieNext" class="text-white bg-black/80 border-[1px] border-gray-500 w-[50px] h-[60px] px-4 py-2 hover:bg-red-700">
+        <i class="fa-solid fa-chevron-right hover:text-black"></i>
+    </button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const track = document.getElementById("movieTrack");
+    const slides = document.querySelectorAll(".movie-slide");
+    const next = document.getElementById("movieNext");
+    const prev = document.getElementById("moviePrev");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateCarousel() {
+        track.style.transform = `translateX(-${currentIndex * 562}px)`;
+    }
+
+    next.addEventListener("click", function () {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    });
+
+    prev.addEventListener("click", function () {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    });
+
+});
+</script>
+
+    </div>
+
+    <div class="w-[780px] ml-[20px] h-[430px] rounded-[20px] border-[1px] border-white/50">
+        <div class="w-[779px] h-[47px] mt-[30px] gap-[500px] flex ">
+            <div class="w-[170px]  ml-[20px]  h-[47px]">
+               <div class="w-[162px] h-[12px] items-center gap-[4px] flex ">
+                <i class=" text-[10px] text-green-400 fa-solid fa-bolt-lightning"></i>
+                <span class="text-[9px] font-bold text-[#7f8b9b] tracking-[1px]">KINO OLAMIDA</span>
+               </div>
+               <h1 class="text-[21px] text-white font-bold">Kino yangiliklari</h1>
+            </div>
+            <div class="w-[55px] h-[17px] mt-[25px] flex gap-[5px] items-center justify-center">
+                <span class="text-[11px] font-bold text-[#a7e95f]">Barchasi</span>
+                <i class="text-[11px] text-[#a7e95f] fa-solid fa-arrow-right-long"></i>
+            </div>
+        </div>
+        <img class="w-[740px] ml-[20px] rounded-[20px] h-[178px] object-cover" src="https://kinochi.net/uploads/800x450/25eabdb463f1726bd2c1fa8095d71aa4.jpg" alt="">
+
+    
+        <div style="border-top-left-radius:20px ; border-bottom-left-radius: 20px;" class="w-[250px] absolute mt-[-178px] ml-[15px] h-[178px] bg-black "></div>
+    </div>
+    <div class="w-[530px] h-[178px] absolute ml-[604px] mt-[77px]">
+        <p class="text-[9px] text-[#a7e95f] font-bold ml-[20px] mt-[67px]">PREMYERA</p>
+        <h1 class="text-[16px] text-white font-bold ml-[20px] mt-[10px]">Yulduzlar jangi:Yulduzjangchisi filmida yangi rasmiy tizer <br> treyler namoyish qilindi</h1>
+  <div class="w-[490px] h-[15px] gap-[10px] ml-[20px] mt-[10px] flex items-center">
+    <p class="text-[10px] text-gray-200 font-medium">O'qish</p>
+    <i class="fa-solid fa-external-link text-[10px] text-gray-200"></i>
+  </div>
+
+  <div class="w-[770px]   ml-[-10px] mt-[30px] h-[140px]">
+    <div class="w-[779px] h-[63px] flex gap-[8px]">
+        <div class="w-[369px] h-[63px] ml-[15px] rounded-[10px] flex items-center border-gray-100 border-[1px] hover:bg-green-300/20">
+            <img class="w-[50px] h-[50px] rounded-[10px] object-cover ml-[10px]" src="https://kinochi.net/uploads/450x450/c6ab5765e23fbe7700affd622013eb5e.jpg" alt="">
+            <div class="w-[200px] h-[40px] ml-[10px]">
+                <span class="text-[8px] text-[#a7e95f]">Yulduzlar hayoti</span>
+                <h1 class="text-white text-[10px]">Enn Xeteuey uchinchi bor ona bo'ldi</h1>
+            </div>
+            <i class="fa-solid fa-angle-right text-[10px] ml-[70px] text-gray-500"></i>
+        </div>
+              <div class="w-[369px] h-[63px] ml-[15px] rounded-[10px] flex items-center border-gray-100 border-[1px] hover:bg-green-300/20">
+            <img class="w-[50px] h-[50px] rounded-[10px] object-cover ml-[10px]" src="https://kinochi.net/uploads/450x450/9f957e4b60f98aec34b9fca5779d554f.jpg" alt="">
+            <div class="w-[200px] h-[40px] ml-[10px]">
+                <span class="text-[8px] text-[#a7e95f]">Premyera</span>
+                <h1 class="text-white text-[10px]">Qirg'istonda zo'mbi-apokalipsis haqida </h1>
+            </div>
+            <i class="fa-solid fa-angle-right text-[10px] ml-[70px] text-gray-500"></i>
+        </div>
+     
+    </div>
+
+        <div class="w-[779px] h-[63px] mt-[10px] flex gap-[8px]">
+        <div class="w-[369px] h-[63px] ml-[15px] rounded-[10px] flex items-center border-gray-100 border-[1px] hover:bg-green-300/20">
+            <img class="w-[50px] h-[50px] rounded-[10px] object-cover ml-[10px]" src="https://kinochi.net/uploads/450x450/5fb3e88ff3f6b4f5ecfe48d6f11a0b14.jpg" alt="">
+            <div class="w-[200px] h-[40px] ml-[10px]">
+                <span class="text-[8px] text-[#a7e95f]">Marvel va DC olami</span>
+                <h1 class="text-white text-[10px]">Betmening afsonaviy motosikli $1,2 million </h1>
+            </div>
+            <i class="fa-solid fa-angle-right text-[10px] ml-[70px] text-gray-500"></i>
+        </div>
+              <div class="w-[369px] h-[63px] ml-[15px] rounded-[10px] flex items-center border-gray-100 border-[1px] hover:bg-green-300/20">
+            <img class="w-[50px] h-[50px] rounded-[10px] object-cover ml-[10px]" src="https://kinochi.net/uploads/450x450/df052703b0771daafe984e1f467c75a2.jpg" alt="">
+            <div class="w-[200px] h-[40px] ml-[10px]">
+                <span class="text-[8px] text-[#a7e95f]">Gallivud olami </span>
+                <h1 class="text-white text-[10px]"> << Dyuna 3 >> trilogiyaning eng qisqa     </h1>
+            </div>
+            <i class="fa-solid fa-angle-right text-[10px] ml-[70px] text-gray-500"></i>
+        </div>
+     
+    </div>
+  </div>
+    </div>
+
+
+
+</div>
+
+
+<div class="w-[1390px] flex items-center justify-center gap-[5px] h-[65px] ml-[20px] bg-[#0f1720] border-[1px] border-gray-700 rounded-[20px]">
+    <div class="w-[112px] h-[44px] rounded-[10px] border-[1px] border-gray-700 flex items-center justify-center">
+        <i class="fa-solid fa-paper-plane text-[#2aabee]" ></i>
+    </div>
+
+       <div class="w-[112px] h-[44px] rounded-[10px] border-[1px] border-gray-700 flex items-center justify-center">
+   <i class="fa-brands fa-youtube text-gray-500" ></i>
+    </div>
+
+           <div class="w-[112px] h-[44px] rounded-[10px] border-[1px] border-gray-700 flex items-center justify-center">
+<i class="fa-brands fa-tiktok text-white" ></i>
+    </div>
+
+               <div class="w-[112px] h-[44px] rounded-[10px] border-[1px] border-gray-700 flex items-center justify-center">
+<i class="fa-brands fa-instagram text-white"></i>
+    </div>
+</div>
+
+<div class="w-[1368px] ml-[30px] h-[53px] mt-[20px] flex justify-between ">
+    <div class="w-[165px] h-[53px]">
+        <p class="text-[10px] text-[#a7e95f] font-bold">MAVZULI SARALASH</p>
+        <h1 class="text-[28px] text-white font-bold">Kollaksiya</h1>
+    </div>
+    <div class="w-[106px] h-[18px] flex items-center gap-[5px]">
+        <h1 class="text-[12px] text-gray-200">Barchasi ko'rish</h1>
+        <i class="fa-solid fa-angle-right text-[12px]"></i>
+    </div>
+</div>
+
+<div class="w-[1419px] h-[689px]">
+    <div class="w-[1419px] h-[354px] mt-[20px]  flex gap-[20px]">
+    <div class="w-[688px] ml-[20px] h-[354px] bg-[#0d141e] rounded-[20px] border-[1px] border-white/50">
+      <div class="w-[688px] h-[210px] flex">
+      <img style="border-top-left-radius: 20px;" class="w-[100px] h-[210px] object-cover" src="https://images.uzmovi.net/2024-06-22/1836850564dad8ec03f954bc6faad3a8.jpg" alt="">
+   <img src="https://images.uzmovi.net/ii/1551689026/940432ea/25628036.jpg" alt="">
+  <img src="https://images.uzmovi.net/2024-12-09/1437e38b17a5350aa0965b0d4bf22349.jpg" alt="">
+  <img src="https://images.uzmovi.net/ii/1639223240/6514eed9/37055119.jpg" alt="">
+  <img style="border-top-right-radius: 20px; width: 140px;" src="https://images.uzmovi.net/2025-06-26/13a84c13990c59e6bfadf8a9b712270c.jpg" alt="">
+      </div>
+      <h1 class="text-[17px] font-bold text-white mt-[20px] ml-[15px]">Superqahramonlar olami</h1>
+      <p class="text-[11px] text-[#b6c0cd] ml-[15px] mt-[5px]">G'ayrioddiy kuchlar, mashhur qahramonlar va komiks olamlaridan saralangan  kino va seriallar</p>
+<div class="w-[665px] h-[26px] ml-[15px] items-center mt-[35px] flex gap-[4px]">
+  <h1 class="text-[10px] text-[#8bc34a] font-bold">48 ta kontent </h1>
+  <i class="fa-solid fa-chevron-right text-[10px] text-[#8bc34a]"></i>
+</div>
+  </div>
+
+      <div class="w-[688px] ml-[0px] h-[354px] bg-[#0d141e] rounded-[20px] border-[1px] border-white/50">
+      <div class="w-[688px] h-[210px] flex">
+      <img style="border-top-left-radius: 20px;" class="w-[100px] h-[210px] object-cover" src="https://images.uzmovi.net/ii/1562185627/f561d5fe/27093841.jpg" alt="">
+   <img src="https://images.uzmovi.net/ii/1603963798/17bb9339/32116836.jpg" alt="">
+  <img src="https://images.uzmovi.net/ii/1569158765/a23732e4/27944689.jpg" alt="">
+  <img class="w-[160px] object-cover" src="https://images.uzmovi.net/ii/1551810321/3947e420/25650474.jpg" alt="">
+  <img style="border-top-right-radius: 20px; width: 140px;" src="https://images.uzmovi.net/ii/1600517282/32b8ad1f/31677114.jpg" alt="">
+      </div>
+      <h1 class="text-[17px] font-bold text-white mt-[20px] ml-[15px]">Mafiya va gansterlar</h1>
+      <p class="text-[11px] text-[#b6c0cd] ml-[15px] mt-[5px]">Jinoiy subolalar, gansterlar, karterlar va yashirin imperiyalarhaqidagi asarlar</p>
+<div class="w-[665px] h-[26px] ml-[15px] items-center mt-[35px] flex gap-[4px]">
+  <h1 class="text-[10px] text-[#8bc34a] font-bold">32 ta kontent </h1>
+  <i class="fa-solid fa-chevron-right text-[10px] text-[#8bc34a]"></i>
+</div>
+  </div>
+  
+</div>
+
+
+    <div class="w-[1419px] h-[354px] mt-[20px]  flex gap-[20px]">
+    <div class="w-[688px] ml-[20px] h-[354px] bg-[#0d141e] rounded-[20px] border-[1px] border-white/50">
+      <div class="w-[688px] h-[210px] flex">
+      <img style="border-top-left-radius: 20px;" class="w-[100px] h-[210px] object-cover" src="https://images.uzmovi.net/2026-01-19/2dbc061f498d37646aea8d1fbf8d081d.jpg" alt="">
+   <img src="https://images.uzmovi.net/2025-02-17/49c17021f99a05dd93fa2288af8f656a.jpg" alt="">
+  <img src="https://images.uzmovi.net/ii/1646268739/8015d39b/38293851.jpg" alt="">
+  <img src="https://images.uzmovi.net/2023-07-03/8d6d975795c70fa7c5a73f8be9a84ee3.jpg" alt="">
+  <img style="border-top-right-radius: 20px; width: 112px;" class="object-cover" src="https://images.uzmovi.net/2022-11-09/f0d3998a38ac6cd388c235d15c4510af.jpg" alt="">
+      </div>
+      <h1 class="text-[17px] font-bold text-white mt-[20px] ml-[15px]">Sehirgarlar va sehrili olam</h1>
+      <p class="text-[11px] text-[#b6c0cd] ml-[15px] mt-[5px]">Sehr, jodugarlar, afsonaviy maktablar va mo'jivayiy olamlar haqidagi saralangan asarlar.</p>
+<div class="w-[665px] h-[26px] ml-[15px] items-center mt-[35px] flex gap-[4px]">
+  <h1 class="text-[10px] text-[#8bc34a] font-bold">35 ta kontent </h1>
+  <i class="fa-solid fa-chevron-right text-[10px] text-[#8bc34a]"></i>
+</div>
+  </div>
+
+      <div class="w-[688px] ml-[0px] h-[354px] bg-[#0d141e] rounded-[20px] border-[1px] border-white/50">
+      <div class="w-[688px] h-[210px] flex">
+      <img style="border-top-left-radius: 20px;" class="w-[100px] h-[210px] object-cover" src="https://images.uzmovi.net/ii/1564120155/ba78c550/27336988.jpg" alt="">
+   <img class="object-cover" src="https://images.uzmovi.net/ii/1561213223/3eef81bf/26970538.jpg" alt="">
+  <img class="object-cover" src="https://images.uzmovi.net/ii/1549448288/7275ad8c/25277172.jpg" alt="">
+  <img class="w-[160px] object-cover" src="https://images.uzmovi.net/ii/1563092154/29caf082/27199830.jpg" alt="">
+  <img style="border-top-right-radius: 20px; width: 140px;" class="object-cover" src="https://images.uzmovi.net/ii/1587290680/32ac8af7/30264109.jpg" alt="">
+      </div>
+      <h1 class="text-[17px] font-bold text-white mt-[20px] ml-[15px]">Kosmosdagi sargushtlar</h1>
+      <p class="text-[11px] text-[#b6c0cd] ml-[15px] mt-[5px]">Galaktikalar, sayyoralar, avstronavtlar va koinot sirlarga bag'ishlangan saralangan asarlar.</p>
+<div class="w-[665px] h-[26px] ml-[15px] items-center mt-[35px] flex gap-[4px]">
+  <h1 class="text-[10px] text-[#8bc34a] font-bold">31 ta kontent </h1>
+  <i class="fa-solid fa-chevron-right text-[10px] text-[#8bc34a]"></i>
+</div>
+  </div>
+  
+</div>
+
+
+<div class="w-[1420px] h-[888px] mt-[30px] flex gap-[20px]">
+  <div class="w-[509px] h-[888px] rounded-[20px] ml-[20px] border-[1px] border-white/50">
+    <div class="w-[476px] h-[30px] items-center  ml-[15px] mt-[20px] flex">
+      <div class="w-[3px] h-[30px] bg-green-500"></div>
+      <h1 class="text-[16px] text-white font-bold ml-[10px]">Tasodifiy filmlar</h1>
+    </div>
+    <div class="w-[467px] h-[1px] border-t-[1px] border-white/50 ml-[20px]"></div>
+
+    <div class="w-[464px] h-[772px] border-[1px] border-white/50 rounded-[20px] ml-[22px] mt-[20px]">
+      <img style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[464px] h-[696px] " src="https://images.uzmovi.net/2025-02-02/3e4071efb8d9d7fee90c7dc6c98cd50e.jpg" alt="">
+   <div class="w-[448px] h-[36px] flex items-center mt-[20px] justify-center">
+    <h1 class="text-[13px] text-white font-bold">Matonat Jigar hind kino premyera Uzbek O'zbek tilida...</h1>
+   </div>
+    </div>
+  </div>
+
+
+  <div class="w-[892px] h-[812px] border-[1px] border-white/50 rounded-[20px] bg-[#080d13]">
+    <div style="border-top-left-radius: 20px; border-top-right-radius: 20px;" class="w-[892px] h-[54px] bg-green-300/30 flex items-center">
+      <div class="w-[2px] h-[40px] mt-[13px] bg-green-500"></div>
+      <h1 class="text-[12px] text-white font-bold ml-[10px]">YUQORI REYTINGA </h1>
+      <div class="w-[23px] h-[23px] border-[1px] border-green-400 ml-[730px] rounded-[5px] flex items-center justify-center">
+        <h1 class="text-[30px] text-[#8bc34a] font-bold mt-[-5px]">-</h1>
+      </div>
+    </div>
+
+    <div class="w-[870px] h-[120px] mt-[10px] ml-[10px] rounded-[10px] border-[1px] border-white/50 flex items-center">
+      <img class="w-[54px] h-[68px] mt-[-10px] ml-[10px] border-[2px] border-gray-500 object-cover" src="https://images.uzmovi.net/2024-12-09/1437e38b17a5350aa0965b0d4bf22349.jpg" alt="">
+   <div class="w-[785px] ml-[10px] h-[82px]">
+    <h1 class="text-[12px] font-bold text-[#a5bbdc]">O'RGIMCHAK-ODAM:UYGA YO'L YO'Q UZBEK TILIDA ONLAYN KO'RISH </h1>
+    <p class="text-[9px] text-[#a5bbdc] mt-[20px]">Fantastika </p>
+    <div class="w-[116px] mt-[10px] h-[30px] flex items-cente  justify-center rounded-[20px] border-[1px] border-white/50" >
+      <div class="w-[30px] h-[30px] items-center justify-center">
+        <i class=" fa-regular fa-thumbs-up text-[20px] mt-[5px] ml-[3px] text-green-500" ></i>
+      </div>
+
+      <div class="w-[55px] h-[30px] border-[1px] border-white/30 flex items-center justify-center">
+        <span class="text-[14px] text-[#008000]">+36846</span>
+      </div>
+
+        <div class="w-[30px] h-[30px] items-center justify-center">
+       <i class="fa-regular fa-thumbs-down text-[20px] mt-[4px] ml-[2px] text-red-500"></i>
+      </div>
+    </div>
+   </div>
+    </div>
+
+    
+    <div class="w-[870px] h-[120px] mt-[10px] ml-[10px] rounded-[10px] border-[1px] border-white/50 flex items-center">
+      <img class="w-[54px] h-[68px] mt-[-10px] ml-[10px] border-[2px] border-gray-500 object-cover" src="https://images.uzmovi.net/2024-12-09/477d079557d04030b2d79ccdc2c0676d.jpg" alt="">
+   <div class="w-[785px] ml-[10px] h-[82px]">
+    <h1 class="text-[12px] font-bold text-[#a5bbdc]">VENZDAY WEDNEZDAY UENZDAY ADAMSLAR OILASI PREMYERA YANGI SERIAL BARCHA QISMLAR UZBEK O'ZBEK TILIDA ONLAYN  </h1>
+    <p class="text-[9px] text-[#a5bbdc] mt-[20px]">Tarjima kinolar  </p>
+    <div class="w-[116px] mt-[10px] h-[30px] flex items-cente  justify-center rounded-[20px] border-[1px] border-white/50" >
+      <div class="w-[30px] h-[30px] items-center justify-center">
+        <i class=" fa-regular fa-thumbs-up text-[20px] mt-[5px] ml-[3px] text-green-500" ></i>
+      </div>
+
+      <div class="w-[55px] h-[30px] border-[1px] border-white/30 flex items-center justify-center">
+        <span class="text-[14px] text-[#008000]">+36502</span>
+      </div>
+
+        <div class="w-[30px] h-[30px] items-center justify-center">
+       <i class="fa-regular fa-thumbs-down text-[20px] mt-[4px] ml-[2px] text-red-500"></i>
+      </div>
+    </div>
+   </div>
+    </div>
+
+    
+    <div class="w-[870px] h-[120px] mt-[10px] ml-[10px] rounded-[10px] border-[1px] border-white/50 flex items-center">
+      <img class="w-[54px] h-[68px] mt-[-10px] ml-[10px] border-[2px] border-gray-500 object-cover" src="https://images.uzmovi.net/ii/1632628561/6b492ede/36011617.jpg" alt="">
+   <div class="w-[785px] ml-[10px] h-[82px]">
+    <h1 class="text-[12px] font-bold text-[#a5bbdc]">XAVFLI O'YIN KALMAR UZBEK O'ZBEK RILIDA PREMYERA BARCHA QISMLAR ONLAYN KO'RISH</h1>
+    <p class="text-[9px] text-[#a5bbdc] mt-[20px]">Fantastika </p>
+    <div class="w-[116px] mt-[10px] h-[30px] flex items-cente  justify-center rounded-[20px] border-[1px] border-white/50" >
+      <div class="w-[30px] h-[30px] items-center justify-center">
+        <i class=" fa-regular fa-thumbs-up text-[20px] mt-[5px] ml-[3px] text-green-500" ></i>
+      </div>
+
+      <div class="w-[55px] h-[30px] border-[1px] border-white/30 flex items-center justify-center">
+        <span class="text-[14px] text-[#008000]">+28441</span>
+      </div>
+
+        <div class="w-[30px] h-[30px] items-center justify-center">
+       <i class="fa-regular fa-thumbs-down text-[20px] mt-[4px] ml-[2px] text-red-500"></i>
+      </div>
+    </div>
+   </div>
+    </div>
+
+    
+    <div class="w-[870px] h-[120px] mt-[10px] ml-[10px] rounded-[10px] border-[1px] border-white/50 flex items-center">
+      <img class="w-[54px] h-[68px] mt-[-10px] ml-[10px] border-[2px] border-gray-500 object-cover" src="https://images.uzmovi.net/2024-12-09/940dc5555f6d28524b939cee729da822.jpg" alt="">
+   <div class="w-[785px] ml-[10px] h-[82px]">
+    <h1 class="text-[12px] font-bold text-[#a5bbdc]">LUTSIFER LUSIFER UZBEK O'ZBEK TILIDA YANGI SERIAL BARCHA QISMLAR ONLAYN KO'RISH</h1>
+    <p class="text-[9px] text-[#a5bbdc] mt-[20px]">Fantastika </p>
+    <div class="w-[116px] mt-[10px] h-[30px] flex items-cente  justify-center rounded-[20px] border-[1px] border-white/50" >
+      <div class="w-[30px] h-[30px] items-center justify-center">
+        <i class=" fa-regular fa-thumbs-up text-[20px] mt-[5px] ml-[3px] text-green-500" ></i>
+      </div>
+
+      <div class="w-[55px] h-[30px] border-[1px] border-white/30 flex items-center justify-center">
+        <span class="text-[14px] text-[#008000]">+22879</span>
+      </div>
+
+        <div class="w-[30px] h-[30px] items-center justify-center">
+       <i class="fa-regular fa-thumbs-down text-[20px] mt-[4px] ml-[2px] text-red-500"></i>
+      </div>
+    </div>
+   </div>
+    </div>
+    
+    <div class="w-[870px] h-[40px] bg-gray-100/10 ml-[10px] mt-[30px] flex items-center justify-center">
+      <h1 class="text-[12px] font-bold text-[#b6c0cd]">BARCHASINI KO'RISH</h1>
+    </div>
+
+    <div class="w-[890px] h-[54px] bg-[#0d141e] mt-[10px] flex items-center">
+      <h1 class="text-[12px] font-bold text-[#b6c0cd] ml-[15px]">KO'P MUHOKAMA QILINGAN </h1>
+      <div class="w-[23px] h-[23px] rounded-[5px] ml-[675px] flex items-center justify-center border-[1px] border-green-400">
+        <h1 class="text-[20px] text-[#84bf43] font-bold">+</h1>
+      </div>
+    </div>
+
+    
+    <div class="w-[890px] h-[50px] bg-[#0d141e] mt-[0px] flex items-center">
+      <h1 class="text-[12px] font-bold text-[#b6c0cd] ml-[15px]">KO'P KO'RILGAN  </h1>
+      <div class="w-[23px] h-[23px] rounded-[5px] ml-[743px] flex items-center justify-center border-[1px] border-green-400">
+        <h1 class="text-[20px] text-[#84bf43] font-bold">+</h1>
+      </div>
+    </div>
+
+    
+    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;" class="w-[890px] h-[50px] bg-[#0d141e] mt-[0px] flex items-center">
+      <h1 class="text-[12px] font-bold text-[#b6c0cd] ml-[15px]">TOP DONATORLAR </h1>
+      <div class="w-[23px] h-[23px] rounded-[5px] ml-[730px] flex items-center justify-center border-[1px] border-green-400">
+        <h1 class="text-[20px] text-[#84bf43] font-bold">+</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+
+
+
+  
+{% endblock %}

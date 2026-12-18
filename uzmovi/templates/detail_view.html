@@ -1,0 +1,326 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="w-[1420px] h-[100%]  ml-[50px]">
+    <div class="w-[1407px] h-[15px] items-center gap-[4px] flex ">
+        <span class="text-[11px] font-bold text-[#b6c0cd]">Bosh sahifa</span>
+        <i class="fa-solid fa-chevron-right text-[8px]" ></i>
+        <span class="text-[11px] font-bold text-[#b6c0cd] ml-[10px]">Jangari</span>
+        <i class="fa-solid fa-chevron-right text-[8px]" ></i>
+        <span class="text-[11px] font-bold text-gray-600 ml-[10px]">Ko'cha jangchisi 2026 premyera kino uzbek o'zbek tilida olayn ko'rinish</span>
+
+
+
+    </div>
+    <div class="w-[1420px] h-[110px]  items-center flex ">
+    <div class="h-[110px]  mt-[25px]  w-[4px] bg-green-500"></div>
+    <div class="w-[1270px]  h-[96px]">
+        <h1 class="text-[44px] text-white font-bold ml-[10px] uppercase">Ko'cha jangchisi 2026 premyera kino uzbek o‘zbek tilida onlayn ko‘rish</h1>
+    </div>
+
+    <div class="w-[46px] h-[46px] ml-[90px] rounded-[50%] justify-center flex items-center bg-gray-500/30">
+       <i class="fa-regular fa-bookmark text-[19px] text-green-400" ></i>
+    </div>
+</div>
+
+<div class="w-[1415px] h-[845px] rounded-[30px] bg-[#172230] border-[1px] border-white/50 mt-[40px] ">
+    <div class="w-[1341px] h-[642px] mt-[40px] ml-[50px] flex items-center gap-[100px]">
+        <div class="w-[428px] h-[640px]">
+<img class="w-[428px] border-[2px] border-gray-400 h-[640px] rounded-[30px] object-cover" src="{{ movies.kino_rasmi.url }}" alt="">
+<div class="w-[322px] h-[42px] absolute mt-[-60px] ml-[70px] flex items-center gap-[10px]">
+    <div class="w-[75px] h-[42px] rounded-[10px] border-[1px] border-yellow-400 bg-[#172230]">
+        <h1 class="text-[14px] ml-[6px] mt-[3px] font-bold text-[#f5c518]">IMDB 6.1</h1>
+        <p class="text-[9px] text-[#7f8b9b] font-bold ml-[10px]">21 412 ovoz</p>
+    </div>
+    <div class="w-[105px] h-[42px] rounded-[10px] border-[1px] border-[#ff8b31] bg-[#172230]">
+        <h1 class="text-[13px] ml-[3px] mt-[3px] font-bold text-[#ff8b31]">KINOPOISK 5.9</h1>
+        <p class="text-[9px] text-[#7f8b9b] font-bold ml-[25px]">5 887 ovoz</p>
+
+    </div>
+
+    <div class="w-[89px] h-[42px] rounded-[10px] border-[1px] bg-[#172230] border-[#8bc34a]">
+        <h1 class="text-[13px] ml-[5px] mt-[3px] font-bold text-[#8bc34a]">UZMOVI 6.4</h1>
+        <p class="text-[9px] text-[#7f8b9b] font-bold ml-[30px]">18 ovoz</p>
+
+
+    </div>
+</div>
+        </div>
+    <div class="w-[787px]  h-[640px]">
+        <div class="w-[787px] h-[66px] bg-[#080D14] rounded-[13px] border-[1px] border-green-200  hover:bg-green-300/20">
+            <h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold text-[#8bc34a] ml-[20px]">NOMI</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">Ko'cha jangchisi 2026 premyera kino o'zbek tilida onlayn ko'rish</h1>
+        </div>
+
+        <div class="w-[787px] mt-[10px] h-[66px] bg-[#080D14] rounded-[13px] border-[1px] border-green-200  hover:bg-green-300/20">
+            <h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold text-[#8bc34a] ml-[20px]">JANRI</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">Tarjima kinolar / Jangari</h1>
+        </div>
+        <div class="w-[787px] mt-[10px] h-[300px]">
+            <div class="w-[787px] gap-[10px] h-[68px] flex">
+      <div class="w-[388px] h-[68px] border-[1px] bg-[#080D14] border-green-200 rounded-[10px]  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold text-[#8bc34a] uppercase ml-[20px]">{{ movies.kino_nomi }}</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">AQSH, Yaponiya</h1>
+
+
+            </div>
+                  <div class="w-[388px] h-[68px] border-[1px] bg-[#080D14] border-green-200 rounded-[10px]  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold uppercase text-[#8bc34a] ml-[20px]">YILI</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">2026</h1>
+
+
+            </div>
+            </div>
+                   <div class="w-[787px] gap-[10px] mt-[10px] h-[68px] flex">
+      <div class="w-[388px] h-[68px] border-[1px] bg-[#080D14] border-green-200 rounded-[10px]  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold text-[#8bc34a] uppercase ml-[20px]">TILI</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">O'zbek tilida </h1>
+
+
+            </div>
+                  <div class="w-[388px] h-[68px] border-[1px] bg-[#080D14] border-green-200 rounded-[10px]  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold uppercase text-[#8bc34a] ml-[20px]">DAVOMIYLIGI</h1>
+            <h1 class="text-[13px] text-white font-bold mt-[5px] ml-[20px]">1soat/59min</h1>
+
+
+            </div>
+            </div>
+      
+        <div class="w-[787px] h-[104px] mt-[10px] flex ">
+            <div class="w-[388px] h-[104px] rounded-[10px] bg-[#080D14] border-[1px] border-green-200  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[25px] font-bold uppercase text-[#8bc34a] ml-[20px]">YOSH CHAGARASI</h1>
+<img class="w-[31px] h-[29px] ml-[20px] mt-[10px]"qweA src="https://uzmovi.net/images/age/eighteen.png" alt="">
+
+            </div>
+                  <div class="w-[388px] ml-[20px] h-[104px] rounded-[10px] bg-[#080D14] border-[1px] border-green-200  hover:bg-green-300/20">
+<h1 class="text-[10px] tracking-[1px] mt-[10px] font-bold uppercase text-[#8bc34a] ml-[20px]">QISQA VIDEOLAR </h1>
+<div class="w-[359px] h-[70px] mt-[5px] flex gap-[10px]">
+    <div class="w-[54px] ml-[20px] h-[65px]">
+        <div class="w-[50px] h-[50px] bg-green-100/20 rounded-[50%] flex items-center justify-center">
+        <img class="w-[44px] h-[44px] rounded-[50%] object-cover border-[2px] border-[#8bc34a]" src="https://story.uzmovi.net/2026-11-23/80x80_d7b2aca64124ebb2ff3ed6a2.jpg" alt="">
+
+        </div>
+        <p class="text-[9px] text-white font-bold">Ko'cha jan..</p>
+    </div>
+
+        <div class="w-[54px] h-[65px]">
+        <div class="w-[50px] h-[50px] bg-green-100/20 rounded-[50%] flex items-center justify-center">
+        <img class="w-[44px] h-[44px] rounded-[50%] object-cover border-[2px] border-[#8bc34a]" src="https://story.uzmovi.net/2026-11-23/80x80_d7b2aca64124ebb2ff3ed6a2.jpg" alt="">
+
+        </div>
+        <p class="text-[9px] text-white font-bold">Ko'cha jan..</p>
+    </div>    <div class="w-[54px] h-[65px]">
+        <div class="w-[50px] h-[50px] bg-green-100/20 rounded-[50%] flex items-center justify-center">
+        <img class="w-[44px] h-[44px] rounded-[50%] object-cover border-[2px] border-[#8bc34a]" src="https://story.uzmovi.net/2026-11-23/80x80_d7b2aca64124ebb2ff3ed6a2.jpg" alt="">
+
+        </div>
+        <p class="text-[9px] text-white font-bold">Ko'cha jan..</p>
+    </div>    <div class="w-[54px] h-[65px]">
+        <div class="w-[50px] h-[50px] bg-green-100/20 rounded-[50%] flex items-center justify-center">
+        <img class="w-[44px] h-[44px] rounded-[50%] object-cover border-[2px] border-[#8bc34a]" src="https://story.uzmovi.net/2026-11-23/80x80_d7b2aca64124ebb2ff3ed6a2.jpg" alt="">
+
+        </div>
+        <p class="text-[9px] text-white font-bold">Ko'cha jan..</p>
+    </div>    <div class="w-[54px] h-[65px]">
+        <div class="w-[50px] h-[50px] bg-green-100/20 rounded-[50%] flex items-center justify-center">
+        <img class="w-[44px] h-[44px] rounded-[50%] object-cover border-[2px] border-[#8bc34a]" src="https://story.uzmovi.net/2026-11-23/80x80_d7b2aca64124ebb2ff3ed6a2.jpg" alt="">
+
+        </div>
+        <p class="text-[9px] text-white font-bold">Ko'cha jan..</p>
+    </div>
+</div>
+            </div>
+        </div>
+        </div>
+        
+
+
+
+        <div class="w-[787px] h-[142px] border-[1px] mt-[-30px] border-white/50 rounded-[10px] bg-[#080D14]">
+<h1 class="text-[10px] tracking-[1px] mt-[20px] font-bold uppercase text-[#8bc34a] ml-[20px]">FILM IJODKORLARI </h1>
+<div class="w-[754px] ml-[20px] mt-[13px] h-[81px] items-cente flex ">
+    <div class="w-[132px]  h-[72px]">
+        <h1 class="text-[10px] font-bold text-[#b6c0cd]">REJISSYORLAR</h1>
+        <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+            <img class="w-[45px] h-[45px] rounded-[50%] object-cover" src="https://images.uzmovi.net/people/tmdb/922344/98c00e2338cb5aa5245667a815ff223ce314ab03d9863cf21e21b018371d82a2.webp" alt="">
+        </div>
+    </div>
+<div class="w-[608px] h-[72px]">
+        <h1 class="text-[10px] font-bold text-[#b6c0cd]">AKTYORLAR</h1>
+        <div class="w-[608px] h-[61px] flex gap-[10px]">
+              <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover" class="rounded-full"  src="{{ movies.main_rejissior1.url }}" alt="">
+
+
+
+    
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"   src="{{ movies.main_rejissior2.url }}" alt="">
+     
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"   src="{{ movies.aktyor1.url }}" alt="">
+      
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+          
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"  src="{{ movies.aktyor2.url }}" alt=""> 
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"  src="{{ movies.aktyor3.url }}" alt=""> 
+       
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"  src="{{ movies.aktyor4.url }}" alt=""> 
+      
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"  src="{{ movies.aktyor5.url }}" alt=""> 
+          
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+               <img class="w-[45px] h-[45px] rounded-[50%] object-cover"  src="{{ movies.aktyor6.url }}" alt=""> 
+          
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+            <img class="w-[45px] h-[45px] rounded-[50%] object-cover" src="https://images.uzmovi.net/people/poiskkino/1537710/3ca5b4cb38935c50b9d9740ff212a7d62c20205a313c49ae8015cc19a8b083da.webp" alt="">
+        </div>
+          <div class="w-[50px] h-[50px] rounded-[50%] mt-[10px] flex items-center justify-center bg-gray-100/10 hover:border-[2px] border-[#8bc34a] transition duration-200 hover:-translate-y-1">
+            <img class="w-[45px] h-[45px] rounded-[50%] object-cover" src="https://images.uzmovi.net/people/poiskkino/227833/c12adb8895167ae695bef2a4cca003e7a8a7e6813cd9a9977070254eb96782ad.webp" alt="">
+        </div>
+        </div>
+
+</div>
+
+</div>
+
+
+        </div>
+
+        <div class="w-[787px] h-[59px] rounded-[10px] bg-[#080D14] border-[1px] border-white/50 mt-[10px] flex items-center justify-center gap-[4px]">
+            <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">1</h1>
+            </button>
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">2</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">3</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">4</h1>
+            </button>
+
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">5</h1>
+            </button>
+
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">6</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">7</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">8</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">9</h1>
+            </button>
+
+
+               <button class="w-[74px] h-[42px] bg-[#080D14] rounded-[10px] border-[1px] border-white/50  ">
+                <i class="fa-solid fa-star text-[9px] text-[#b6c0cd]" ></i>
+                <h1 class="text-[13px] font-bold text-[#b6c0cd]">10</h1>
+            </button>
+        </div>
+    </div>
+
+   
+    </div>
+     <div class="w-[1341px] h-[111px] rounded-[10px] bg-[#080D14] mt-[20px] ml-[30px] border-[1px] border-green-200">
+        <h1 class="text-[10px] text-[#7f8b9b] font-bold mt-[20px] ml-[20px]">QISQACHA</h1>
+        <p class="text-[13px] text-[#b6c0cd] font-medium ml-[20px] mt-[10px]">Ko‘cha jangchilari Ryu va Ken yana uchrashib, sirli Chun-Li ularni yangi World Warrior turnirida qatnashishga taklif qilgach, jang san’atlari olamiga qaytadan sho‘ng‘iydilar. Biroq tomoshabop janglar ortida xavfli fitna yashiringan. <br> Bu fitna jangchilarni bir-biriga qarshi olishishga va o‘tmishdagi jinlar bilan yuzlashishga majbur qiladi.</p>
+     </div>
+
+
+</div>
+
+<div class="w-[1415px] h-[130px] items-center rounded-[20px] border-[1px] border-green-300 mt-[20px] bg-[radial-gradient(ellipse_at_top_left,rgba(91,143,65,0.18),transparent_50%),linear-gradient(180deg,#111a20,#080d13)] flex">
+    <div class="w-[62px] h-[62px] ml-[20px] rounded-[20px] border-[1px] flex items-center justify-center border-yellow-200">
+            <svg class="w-[35px] mt-[-5px] h-[35px] top-crown absolute z-20" viewBox="0 0 75 65" fill="none" stroke="#c9a227"
+                            stroke-width="3" stroke-linejoin="round">
+                            <path d="M6 55 L2 14 L22 32 L37 4 L53 32 L72 14 L68 55 Z" />
+                            <rect x="31" y="36" width="12" height="12" transform="rotate(45 37 42)" />
+                        </svg>
+                        <div class="w-[34px] h-[1.5px] bg-yellow-400 rounded-[10px] mt-[30px]"></div>
+    </div>
+
+    <div class="w-[1111px] ml-[20px] h-[91px]">
+        <span class="text-[9px] font-bold text-[#e6c773d1] tracking-[1px]">TOMOSHANI PREMIUM DARAJAGA OLIB CHIQING</span>
+        <h1 class="text-[23px] text-white font-bold">UZMOVI PREMIUM </h1>
+        <div class="w-[1111px]  h-[18px] flex items-center">
+            <div class="w-[18px] h-[18px] rounded-[50px] flex items-center justify-center border-[1px] border-green-500 bg-green-300/20">
+                <img class="w-[10px] h-[10px]" width="48" height="48" src="https://img.icons8.com/emoji/48/check-mark-emoji.png" alt="check-mark-emoji"/>
+            </div>
+            <span class="text-[10px] text-white fa-bolt-lightning ml-[10px]">Reklamasiz tomosha qilish </span>
+
+              <div class="w-[18px] ml-[10px] h-[18px] rounded-[50px] flex items-center justify-center border-[1px] border-green-500 bg-green-300/20">
+                <img class="w-[10px] h-[10px]" width="48" height="48" src="https://img.icons8.com/emoji/48/check-mark-emoji.png" alt="check-mark-emoji"/>
+            </div>
+            <span class="text-[10px] text-white fa-bolt-lightning ml-[10px]">Telegram orqali 1080p FULL HD yuklash </span>
+
+
+              <div class="w-[18px] ml-[10px] h-[18px] rounded-[50px] flex items-center justify-center border-[1px] border-green-500 bg-green-300/20">
+                <img class="w-[10px] h-[10px]" width="48" height="48" src="https://img.icons8.com/emoji/48/check-mark-emoji.png" alt="check-mark-emoji"/>
+            </div>
+            <span class="text-[10px] text-white fa-bolt-lightning ml-[10px]">Uzmovi professional dublyajdagi eksklyudagifilm va seriallni ko'rish </span>
+     
+
+
+              <div class="w-[18px] h-[18px] ml-[10px] rounded-[50px] flex items-center justify-center border-[1px] border-green-500 bg-green-300/20">
+                <img class="w-[10px] h-[10px]" width="48" height="48" src="https://img.icons8.com/emoji/48/check-mark-emoji.png" alt="check-mark-emoji"/>
+            </div>
+            <span class="text-[10px] text-white fa-bolt-lightning ml-[10px]">UZMOVI AI sun'iy intellektida foydalanish </span>
+        </div>
+    </div>
+
+    <div class="w-[157px] h-[46px] bg-[#8bc34a] rounded-[10px] flex items-center gap-[10px] justify-center">
+     <img class="w-[19px] h-[19px]" width="48" height="48" src="https://img.icons8.com/ink/48/medieval-crown.png" alt="medieval-crown"/>
+  <h1 class="text-[11px] text-black font-bold">PREMIUM OLISH</h1>
+    </div>
+</div>
+
+<div class="w-[1413px] h-[862px] border-[1px] border-white/20 rounded-[20px] mt-[20px]">
+    
+</div>
+</div>
+
+
+
+{% endblock %}

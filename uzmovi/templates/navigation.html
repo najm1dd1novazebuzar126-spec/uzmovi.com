@@ -1,0 +1,567 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍖 🍱</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+</head>
+
+
+<body class="bg-[#080D14]">
+  <div class="w-[1420px] h-[78px] bg-[#0d141ef0] gap-[500px]  w-full  flex items-center justify-center">
+
+    <a href="{% url 'home' %}">
+      <img class="w-[238px] h-[63px]" src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp" alt="">
+
+    </a>
+    <img class="absolute w-[40px] h-[30px] ml-[-1183px] mt-[-35px] scale-x-[-1]" src="/static/img/Красный рождественский колпак с белой опушкой.png" alt="">
+    <div class="w-[670px] flex h-[78px]">
+      <div class="w-[102px] h-[78px] flex items-center justify-center bg-green-800/50">
+        <h1 class="text-[14px] text-white font-bold ">Bosh sahifa
+          <div class="w-[80px] border-[1px] border-[#6f914c] mt-[10px]"></div>
+
+        </h1>
+      </div>
+      <div class="w-[110px] h-[78px] flex items-center  justify-center gap-[5px] hover:bg-green-800/50">
+        <h1 class="text-[14px] font-bold text-[#b9c3cf]">Kinolar</h1>
+        <i class="fa-solid fa-caret-down text-[#b9c3cf] text-[12px]"></i>
+      </div>
+
+      <div class="w-[70px] h-[78px] flex items-center justify-center gap-[5px] hover:bg-green-800/50">
+        <h1 class="text-[14px] font-bold text-[#b9c3cf]">Seriallar</h1>
+
+      </div>
+
+      <div class="w-[110px] h-[78px] flex items-center justify-center gap-[5px] hover:bg-green-800/50">
+        <h1 class="text-[14px] font-bold text-[#b9c3cf]">Janr</h1>
+        <i class="fa-solid fa-caret-down text-[#b9c3cf] text-[12px]"></i>
+      </div>
+
+      <div class="relative group w-[60px] h-[78px] flex items-center justify-center gap-[5px] hover:bg-green-800/50 cursor-pointer">
+
+    <h1 class="text-[14px] font-bold text-[#b9c3cf]">Yil</h1>
+    <i class="fa-solid fa-caret-down text-[#b9c3cf] text-[12px]"></i>
+
+    <div class="hidden group-hover:block absolute top-[78px] left-0 w-[180px] bg-[#151e29] rounded-md z-50 shadow-lg">
+
+        {% for yil in yillar %}
+            <a href="#" class="block px-4 py-2 text-white hover:bg-green-800/50">
+                {{ yil.yil }}
+            </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+      <div class="w-[130px] h-[78px] flex items-center justify-center gap-[5px] hover:bg-green-800/50">
+        <h1 class="text-[14px] font-bold text-[#b9c3cf]">Mamlakat</h1>
+        <i class="fa-solid fa-caret-down text-[#b9c3cf] text-[12px]"></i>
+      </div>
+
+      <div class="w-[110px] h-[78px] flex items-center justify-center gap-[5px] hover:bg-green-800/50">
+        <h1 class="text-[14px] font-bold text-[#b9c3cf]">Kino yangiliklari</h1>
+
+      </div>
+
+    </div>
+
+
+
+
+
+
+  </div>
+
+  <div class="flex items-center gap-[950px] ">
+    <div class="w-[265px] h-[28px]"></div>
+    <div
+      class="flex items-center w-[265px] h-[35px] text-[#b6c0cd] text-[11px] border-[1px] border-white/50 rounded-[50px]">
+      <div class="w-[68px] h-[28px] ml-[3px] bg-[#6f914c] flex items-center justify-center rounded-[20px] font-bold">
+        <span class="text-white">Tasodifiy</span></div>
+
+      <div class="w-[50px] h-[28px] flex items-center justify-center ml-[15px]"><span>Yangi</span></div>
+
+
+      <div class="w-[129px] h-[28px] flex items-center justify-center ml-[0px]"><span> 🤍 Ko'p layk olganlar</span>
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <style>
+    html,
+    body {
+      position: relative;
+      height: 100%;
+
+    }
+
+    body {
+
+      font-family:
+        Helvetica Neue,
+        Helvetica,
+        Arial,
+        sans-serif;
+      font-size: 14px;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    swiper-container {
+      width: 1415px;
+      height: 100px;
+      margin-left: 50px;
+      margin-top: 30px;
+
+
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 18px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 67px !important;
+      height: 67px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+
+    @media (max-width: 1420px) {
+
+      .w-\[1420px\],
+      .w-\[1415px\],
+      .w-\[1240px\] {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .ml-\[50px\],
+      .ml-\[25px\] {
+        margin-left: 0 !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+
+      /* Yuqori qismdagi elementlar oralig'ini moslash */
+      .flex.items-center.gap-\[950px\] {
+        gap: 20px !important;
+        justify-content: space-between !important;
+      }
+
+      /* TOP 10 qismini planshet va kichik noutbuklar uchun 2 ustunli qilish */
+      .w-\[1420px\].h-\[453px\] {
+        height: auto !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+      }
+
+      /* Kino kartalari grid qismi */
+      .w-\[1240px\].h-\[568px\] {
+        height: auto !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        margin-left: 0 !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        overflow-x: hidden !important;
+      }
+
+      /* Barcha qattiq kenglikdagi bloklarni to'liq ekranga moslash */
+      .w-\[1420px\],
+      .w-\[1415px\],
+      .w-\[1240px\],
+      .w-\[778px\],
+      .w-\[617px\],
+      .w-\[344px\],
+      .w-\[359px\] {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+      }
+
+      .ml-\[50px\],
+      .ml-\[25px\],
+      .ml-\[20px\],
+      .ml-\[120px\],
+      .ml-\[578px\] {
+        margin-left: 0 !important;
+      }
+
+
+      .w-\[778px\].h-\[50px\] {
+        height: auto !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+
+      .w-\[617px\].h-\[45px\] {
+        width: 100% !important;
+      }
+
+      .w-\[610px\] {
+        width: 100% !important;
+      }
+
+      /* TOP 10 qismini telefonlar uchun 1 yoki 2 ustunli qilish */
+      .w-\[1420px\].h-\[453px\] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+      }
+
+      /* Kino kartalarini telefon uchun 1 ustunli qilish */
+      .w-\[1240px\].h-\[568px\] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+      }
+
+      .w-\[358px\] {
+        width: 100% !important;
+        height: 350px !important;
+      }
+
+      .w-\[222px\] {
+        width: 70% !important;
+        height: auto !important;
+        position: relative !important;
+        margin: 0 auto !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .w-\[1420px\],
+      .w-\[1415px\],
+      .w-\[1240px\] {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+    }
+  </style>
+
+
+  <div class="h-[176px] w-[1415px] bg-[#080d14cc]">
+    <swiper-container class="mySwiper" init="false">
+      <div class="w-[90px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-06/80x80_1791299688_cf8f8045b4fe776482a82932.jpg"
+              alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[5px]">Po'lat alkimyo..</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-19/80x80_b8a9b4151d4a9492c2826d9c.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[18px]">Gattaka</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-29/80x80_5ff3bd441118b13f4ce17738.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[5px]">Arvoh poygac..</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-11-09/80x80_7ffb783808a367e738d20d0e.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[15px]">Qaytadan</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-09/80x80_a4a31510a8564feeb4085c55.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Momaqaldroq</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-21/80x80_0ada5d1c5d82344d20edd9af.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Jumong Afosn..</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-30/80x80_471bfd78d5af74655a67dd9a.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Mikki 17 Mike..</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2024-09-16/80x80_1726484066_2edbd429371c7dd828dc.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Malikaning ku..</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2024-12-22/80x80_1734873112_1be6d93f82a8f3637fc0.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Mening dadam</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-02-09/80x80_prev_6989cd52c3db83.70353608.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[15px]">Iyerarxiya</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-09-21/80x80_1789950608_d2ae366b81fe4b9633e1a11f.jpg"
+              alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Doktor strenj:</h1>
+      </div>
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-06/80x80_1791299688_cf8f8045b4fe776482a82932.jpg"
+              alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Po'lat alkimyo</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-19/80x80_b8a9b4151d4a9492c2826d9c.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[20px]">Gattaka</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-29/80x80_5ff3bd441118b13f4ce17738.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Arvoh poygachi</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-09-20/80x80_1789865063_e8ee7ce92603178928e82065.jpg"
+              alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Uzuklar hukmi</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2026-10-16/80x80_5887c08f3fe2c0d264378f28.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[20px]">Cruella</h1>
+      </div>
+
+
+      <div class="w-[90px] ml-[20px] text-[10px] h-[90px]">
+        <div class="w-[75px] h-[75px] rounded-[50%] flex items-center justify-center border-[2px] border-gray-400">
+
+          <swiper-slide class="w-[68px] h-[68px]"><img class="w-[68px] h-[68px] rounded-[50%]"
+              src="https://story.uzmovi.net/2025-05-29/80x80_1748521563_b63c09bca69e8ed2be09.jpg" alt=""></swiper-slide>
+
+        </div>
+        <h1 class="mt-[10px] ml-[6px]">Orzu tomon</h1>
+      </div>
+
+      <swiper-slide>Slide 5</swiper-slide>
+      <swiper-slide>Slide 6</swiper-slide>
+      <swiper-slide>Slide 7</swiper-slide>
+      <swiper-slide>Slide 8</swiper-slide>
+      <swiper-slide>Slide 9</swiper-slide>
+
+
+    </swiper-container>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-element-bundle.min.js"></script>
+
+    <script>
+      const swiperEl = document.querySelector('swiper-container');
+      Object.assign(swiperEl, {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        pagination: {
+          clickable: true,
+        },
+        breakpoints: {
+          '@0.00': {
+            slidesPerView: 1,
+            spaceBetween: 10,
+          },
+          '@0.75': {
+            slidesPerView: 2,
+            spaceBetween: 20,
+          },
+          '@1.00': {
+            slidesPerView: 3,
+            spaceBetween: 40,
+          },
+          '@1.50': {
+            slidesPerView: 4,
+            spaceBetween: 50,
+          },
+        },
+      });
+
+      swiperEl.initialize();
+    </script>
+  </div>
+
+
+
+
+  <div class="w-[1415px] h-[88px] bg-[#080d14cc] ml-[50px]   flex items-center">
+    <div class="w-[778px] h-[50px]  gap-[30px] flex">
+      <div class="w-[206px] h-[40px] flex gap-[5px]">
+        <a href="/login">
+        <div
+          class="w-[72px] h-[40px] gap-[5px] flex items-center  justify-center border-[1px] border-white/50 rounded-[10px] ">
+          <i class="fa-solid  fa-user text-[12px]"></i>
+          <h1 class="text-[12px] text-[#b6c0cd] font-bold">Kirish</h1>
+        </div>
+        </a>
+
+
+        {% if request.user.is_athenticated %}
+        <span>{{ request.user.username }}</span>
+        {% else %}
+
+        <a href="/register">
+     <div class="w-[128px] h-[40px] flex items-center border-[1px] border-white/50 justify-center rounded-[10px]">
+          <h1 class="text-[12px] text-[#b6c0cd] font-bold">Ro'yxatdan o'tish</h1>
+        </div>
+        </a>
+
+        {% endif %}
+   
+      </div>
+      <div class="w-[295px] h-[40px] flex gap-[6px]">
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[17px] text-white/50 fa-solid fa-fire-flame-curved"></i>
+        </div>
+
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[17px] text-white/50 fa-solid fa-film"></i>
+        </div>
+
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[17px] text-white/50 fa-regular fa-envelope"></i>
+        </div>
+
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[17px] text-white/50 fa-solid fa-circle-exclamation"></i>
+        </div>
+
+
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[17px] text-white/50 fa-solid fa-grip"></i>
+        </div>
+
+        <div class="w-[40px] h-[40px] flex items-center justify-center rounded-[10px] border-[1px] border-white/50">
+          <i class="text-[14px] text-white/50 fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+      </div>
+    </div>
+    <div class="w-[617px] h-[45px] flex  border-[1px] ml-[20px] border-white/50 rounded-[15px]">
+      <input class="bg-[#222933] border-[1px] border-white/50 w-[610px] italic p-[10px] h-[38px] rounded-[12px]"
+        type="text" placeholder="Qidirish...">
+      <i class="fa-solid fa-search absolute text-blue-200 mt-[15px] ml-[578px]"></i>
+    </div>
+  </div>
+
+
+
+
+</body>
+
+</html>

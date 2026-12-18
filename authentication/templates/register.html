@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if messages %}
+<div id="toastBox" class="fixed right-[20px] top-[20px] z-[200] flex flex-col gap-[10px]">
+  {% for message in messages %}
+  <div class="toast flex w-[320px] items-start justify-between rounded-[8px] px-[16px] py-[14px] text-[16px] leading-[22px] text-white shadow-[0_8px_24px_#00000066] {% if message.tags == 'success' %}bg-[#2e9e4f]{% else %}bg-[#c0392b]{% endif %}">
+    <span>{{ message }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+{% endif %}
+
+
+  <div class=" w-[672px] mx-auto rounded-[24px] border border-[#33415580] bg-[#0e1623] p-[24px]">
+    <div class="mx-auto w-[384px] rounded-[24px] border border-[#33415580] bg-[#111a28] px-[28px] py-[32px]">
+
+      <h1 class="mb-[20px] text-center text-[24px] font-medium text-[#cbd5e1]">Ro‘yxatdan o‘tish</h1>
+
+
+      <form method="post" class="flex flex-col gap-[12px]">
+        {% csrf_token %}
+
+        <div class="flex">
+          <span class="flex w-[44px] items-center justify-center border border-[#33415599] bg-[#111a28] text-[14px] text-lime-500">
+            <i class="fa-solid fa-envelope"></i>
+          </span>
+          <input type="email" name="email" placeholder="Email manzil" 
+            class="h-[44px] flex-1 rounded-[12px] border border-[#33415599] bg-[#1b2230] px-[16px] text-[14px] text-[#e2e8f0] placeholder-[#94a3b8] outline-none focus:border-lime-500">
+        </div>
+
+        <div class="flex">
+          <span class="flex w-[44px] items-center justify-center border border-[#33415599] bg-[#111a28] text-[14px] text-lime-500">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          <input type="text" name="username" placeholder="username" 
+            class="h-[44px] flex-1 rounded-[12px] border border-[#33415599] bg-[#1b2230] px-[16px] text-[14px] text-[#e2e8f0] placeholder-[#94a3b8] outline-none focus:border-lime-500">
+        </div>
+
+        <div class="flex">
+          <span class="flex w-[44px] items-center justify-center border border-[#33415599] bg-[#111a28] text-[14px] text-lime-500">
+            <i class="fa-solid fa-key"></i>
+          </span>
+          <input type="password" name="password" placeholder="Parol" 
+            class="h-[44px] flex-1 rounded-[12px] border border-[#33415599] bg-[#1b2230] px-[16px] text-[14px] text-[#e2e8f0] placeholder-[#94a3b8]">
+        </div>
+
+        <div class="flex">
+          <span class="flex w-[44px] items-center justify-center border border-[#33415599] bg-[#111a28] text-[14px] text-lime-500">
+            <i class="fa-solid fa-gavel"></i>
+          </span>
+          <input type="password" name="confirm_password" placeholder="Parolni tasdiqlang" 
+            class="h-[44px] flex-1 rounded-[12px] border border-[#33415599] bg-[#1b2230] px-[16px] text-[14px] text-[#e2e8f0] placeholder-[#94a3b8] outline-none focus:border-lime-500">
+        </div>
+
+        <label class="flex items-center justify-center gap-[8px] pt-[4px] text-[14px] italic text-white">
+          <input type="checkbox" name="terms" required class="h-[16px] w-[16px] accent-lime-500">
+          foydalanish shartlariga roziman!
+        </label>
+
+        <button type="submit"
+          class="h-[48px] w-full rounded-[12px] bg-lime-500 text-[14px] font-bold uppercase text-[#0f172a] shadow-lg shadow-lime-500/20 transition hover:bg-lime-400">
+          Davom etish
+        </button>
+      </form>
+
+      <p class="mt-[20px] text-center text-[14px] text-white">
+        Allaqachon ochilgan akkauntingiz mavjudmi?
+        <a href="{% url 'login' %}" class="hover:text-lime-400">Kirish</a>
+      </p>
+
+      <div class="my-[12px] flex items-center gap-[12px]">
+        <span class="h-[1px] flex-1 bg-[#475569]"></span>
+        <span class="text-[14px] font-bold text-[#cbd5e1]">YOKI</span>
+        <span class="h-[1px] flex-1 bg-[#475569]"></span>
+      </div>
+
+      <div class="flex gap-[12px]">
+        <a href="#" class="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-[12px] bg-[#4285f4] text-[14px] font-bold uppercase text-white transition hover:brightness-110">
+          <i class="fa-brands fa-google"></i> Google
+        </a>
+        <a href="#" class="flex h-[48px] flex-1 items-center justify-center gap-[8px] rounded-[12px] bg-[#29a9eb] text-[14px] font-bold uppercase text-white transition hover:brightness-110">
+          <i class="fa-brands fa-telegram"></i> Telegram
+        </a>
+      </div>
+
+    </div>
+  </div>
+  
+{% endblock %}
